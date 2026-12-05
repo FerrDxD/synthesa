@@ -3,5 +3,15 @@
   { "id": "misi-menyala", "text": "Buat campuran yang menyala", "tag": "menyala" },
   { "id": "misi-warna", "text": "Ubah warna cairan dengan jelas", "tag": "berubah-warna" },
   { "id": "misi-asap", "text": "Bikin asap atau uap naik dari gelas", "tag": "asap" },
-  { "id": "misi-ledakan", "text": "Picu ledakan kartun yang seru", "tag": "ledakan" }
+  { "id": "misi-ledakan", "text": "Picu ledakan kartun yang seru", "tag": "ledakan" },
+  { "id": "misi-busa-2", "text": "Bikin reaksi yang busanya naik tinggi", "tag": "busa" },
+  { "id": "misi-busa-3", "text": "Buat gelembung yang mengalir deras", "tag": "busa" },
+  { "id": "misi-menyala-2", "text": "Nyalakan campuran yang berkilau", "tag": "menyala" },
+  { "id": "misi-warna-2", "text": "Ubah warna cairan menjadi pekat", "tag": "berubah-warna" },
+  { "id": "misi-warna-3", "text": "Buat cairan berubah dua kali", "tag": "berubah-warna" },
+  { "id": "misi-warna-4", "text": "Warnai cairan dengan endapan", "tag": "berubah-warna" },
+  { "id": "misi-asap-2", "text": "Hasilkan kabut yang mengepul", "tag": "asap" },
+  { "id": "misi-asap-3", "text": "Buat uap naik dari gelas", "tag": "asap" },
+  { "id": "misi-ledakan-2", "text": "Buat ledakan yang mengguncang", "tag": "ledakan" },
+  { "id": "misi-ledakan-3", "text": "Picu ledakan dan nyala bersama", "tag": "ledakan" }
 ]

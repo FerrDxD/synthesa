@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useGameState } from '../../src/composables/useGameState'
-import type { Reaction } from '../../src/domain/types'
+import missionsData from '../../src/data/missions.json'
+import type { Mission, Reaction } from '../../src/domain/types'
+
+const missions = missionsData as Mission[]
 
 const reaction: Reaction = {
   id: 'soda-kue-cuka',
@@ -69,12 +72,11 @@ describe('useGameState', () => {
   })
 
   it('skip misi terakhir yang tersisa → pertahankan misi + noAlternative', () => {
+    // Sisakan satu misi (misi-ledakan) yang belum selesai.
+    const completedMissions = missions.map((m) => m.id).filter((id) => id !== 'misi-ledakan')
     window.localStorage.setItem(
       'synthesa:v1',
-      JSON.stringify({
-        discovered: [],
-        completedMissions: ['misi-busa', 'misi-menyala', 'misi-warna', 'misi-asap'],
-      }),
+      JSON.stringify({ discovered: [], completedMissions }),
     )
     const gs = useGameState()
     expect(gs.currentMission.value?.id).toBe('misi-ledakan')

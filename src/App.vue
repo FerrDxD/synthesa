@@ -106,7 +106,7 @@ function onReset(): void {
 }
 
 function onToggleReduceMotion(): void {
-  rm.setOverride(reduceMotionActive.value ? false : true)
+  rm.setOverride(!reduceMotionActive.value)
 }
 </script>
 

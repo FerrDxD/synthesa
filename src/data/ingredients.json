@@ -98,5 +98,140 @@
     "color": "#ffffff",
     "category": "lab-sekolah"
   },
-  { "id": "etanol", "name": "Etanol", "color": "#eef6ff", "category": "lab-sekolah" }
+  { "id": "etanol", "name": "Etanol", "color": "#eef6ff", "category": "lab-sekolah" },
+  { "id": "lemon", "name": "Lemon", "color": "#f7e26b", "category": "rumah-tangga" },
+  { "id": "tomat", "name": "Tomat", "color": "#e23b2e", "category": "rumah-tangga" },
+  { "id": "wortel", "name": "Wortel", "color": "#e8791e", "category": "rumah-tangga" },
+  { "id": "bit", "name": "Bit", "color": "#a1274e", "category": "rumah-tangga" },
+  { "id": "kubis-merah", "name": "Kubis merah", "color": "#7b2d5e", "category": "rumah-tangga" },
+  { "id": "kunyit", "name": "Kunyit", "color": "#d98e04", "category": "rumah-tangga" },
+  { "id": "apel", "name": "Apel", "color": "#d63b2f", "category": "rumah-tangga" },
+  { "id": "anggur", "name": "Anggur", "color": "#7b3f8f", "category": "rumah-tangga" },
+  { "id": "nanas", "name": "Nanas", "color": "#e8c53a", "category": "rumah-tangga" },
+  { "id": "beri-biru", "name": "Beri biru", "color": "#3b5b9e", "category": "rumah-tangga" },
+  { "id": "pisang", "name": "Pisang", "color": "#f2d14b", "category": "rumah-tangga" },
+  { "id": "stroberi", "name": "Stroberi", "color": "#d63447", "category": "rumah-tangga" },
+  { "id": "mentega", "name": "Mentega", "color": "#f2dfa8", "category": "rumah-tangga" },
+  { "id": "telur", "name": "Telur", "color": "#f2e8cf", "category": "rumah-tangga" },
+  { "id": "yogurt", "name": "Yogurt", "color": "#f6f2e8", "category": "rumah-tangga" },
+  { "id": "keju", "name": "Keju", "color": "#e8c86a", "category": "rumah-tangga" },
+  { "id": "santan", "name": "Santan", "color": "#f4f0e4", "category": "rumah-tangga" },
+  { "id": "kecap", "name": "Kecap", "color": "#3a2418", "category": "rumah-tangga" },
+  { "id": "saus-tomat", "name": "Saus tomat", "color": "#c23b2e", "category": "rumah-tangga" },
+  {
+    "id": "cokelat-bubuk",
+    "name": "Cokelat bubuk",
+    "color": "#6b3a24",
+    "category": "rumah-tangga"
+  },
+  {
+    "id": "bubuk-kayu-manis",
+    "name": "Bubuk kayu manis",
+    "color": "#8a5a2b",
+    "category": "rumah-tangga"
+  },
+  { "id": "cengkeh", "name": "Cengkeh", "color": "#5b3a24", "category": "rumah-tangga" },
+  { "id": "lada", "name": "Lada", "color": "#4a3a2b", "category": "rumah-tangga" },
+  { "id": "cabai", "name": "Cabai", "color": "#d62f2f", "category": "rumah-tangga" },
+  {
+    "id": "minyak-zaitun",
+    "name": "Minyak zaitun",
+    "color": "#c9c23a",
+    "category": "rumah-tangga"
+  },
+  { "id": "air-kelapa", "name": "Air kelapa", "color": "#eef6e8", "category": "rumah-tangga" },
+  { "id": "teh-hijau", "name": "Teh hijau", "color": "#7ba05b", "category": "rumah-tangga" },
+  { "id": "cuka-apel", "name": "Cuka apel", "color": "#e8d8a0", "category": "rumah-tangga" },
+  { "id": "sampo", "name": "Sampo", "color": "#d8e8f4", "category": "rumah-tangga" },
+  { "id": "obat-kumur", "name": "Obat kumur", "color": "#a5d8c5", "category": "rumah-tangga" },
+  {
+    "id": "minyak-kayu-putih",
+    "name": "Minyak kayu putih",
+    "color": "#d8f0e0",
+    "category": "rumah-tangga"
+  },
+  { "id": "vaselin", "name": "Vaselin", "color": "#f2f2e8", "category": "rumah-tangga" },
+  { "id": "lidah-buaya", "name": "Lidah buaya", "color": "#a8d8a0", "category": "rumah-tangga" },
+  { "id": "tanah", "name": "Tanah", "color": "#7a5a3a", "category": "rumah-tangga" },
+  { "id": "pasir", "name": "Pasir", "color": "#d8c8a0", "category": "rumah-tangga" },
+  { "id": "kapur-tulis", "name": "Kapur tulis", "color": "#f2f2ec", "category": "rumah-tangga" },
+  { "id": "asam-sitrat", "name": "Asam sitrat", "color": "#f4f4ec", "category": "lab-sekolah" },
+  { "id": "besi-sulfat", "name": "Besi(II) sulfat", "color": "#b8d8c0", "category": "lab-sekolah" },
+  {
+    "id": "tembaga-klorida",
+    "name": "Tembaga(II) klorida",
+    "color": "#3a9e8f",
+    "category": "lab-sekolah"
+  },
+  { "id": "seng-sulfat", "name": "Seng sulfat", "color": "#f2f2ec", "category": "lab-sekolah" },
+  {
+    "id": "nikel-klorida",
+    "name": "Nikel(II) klorida",
+    "color": "#7ba05b",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "kobalt-klorida",
+    "name": "Kobalt(II) klorida",
+    "color": "#e88ab0",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "amonium-klorida",
+    "name": "Amonium klorida",
+    "color": "#f2f2ec",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "natrium-asetat",
+    "name": "Natrium asetat",
+    "color": "#f4f4ec",
+    "category": "lab-sekolah"
+  },
+  { "id": "karbon-aktif", "name": "Karbon aktif", "color": "#2b2b2b", "category": "lab-sekolah" },
+  { "id": "glukosa", "name": "Glukosa", "color": "#f6f0e0", "category": "lab-sekolah" },
+  { "id": "fruktosa", "name": "Fruktosa", "color": "#f2e8d0", "category": "lab-sekolah" },
+  { "id": "aluminium", "name": "Aluminium", "color": "#c9cdd3", "category": "lab-sekolah" },
+  { "id": "iodin", "name": "Iodin", "color": "#5b3a2b", "category": "lab-sekolah" },
+  { "id": "asam-borat", "name": "Asam borat", "color": "#f4f4ec", "category": "lab-sekolah" },
+  {
+    "id": "natrium-sulfat",
+    "name": "Natrium sulfat",
+    "color": "#f4f4ec",
+    "category": "lab-sekolah"
+  },
+  { "id": "seng-oksida", "name": "Seng oksida", "color": "#f2f2ec", "category": "lab-sekolah" },
+  {
+    "id": "tembaga-oksida",
+    "name": "Tembaga(II) oksida",
+    "color": "#3a2b24",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "besi-oksida",
+    "name": "Besi(III) oksida",
+    "color": "#a5402b",
+    "category": "lab-sekolah"
+  },
+  { "id": "tawas", "name": "Tawas", "color": "#f4f2ec", "category": "lab-sekolah" },
+  {
+    "id": "natrium-bromida",
+    "name": "Natrium bromida",
+    "color": "#f4f4ec",
+    "category": "lab-sekolah"
+  },
+  { "id": "seng-klorida", "name": "Seng klorida", "color": "#f2f2ec", "category": "lab-sekolah" },
+  {
+    "id": "kalsium-oksida",
+    "name": "Kalsium oksida",
+    "color": "#f4f2ec",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "kalium-karbonat",
+    "name": "Kalium karbonat",
+    "color": "#f4f2ec",
+    "category": "lab-sekolah"
+  },
+  { "id": "asam-asetat", "name": "Asam asetat", "color": "#f0f4e8", "category": "lab-sekolah" }
 ]
