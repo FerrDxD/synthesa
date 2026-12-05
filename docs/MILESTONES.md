@@ -81,12 +81,12 @@ Bahasa Indonesia; kelas CSS & atribut state `docs/DESIGN.md` §5 kontrak (tidak 
 
 `docs/DESIGN.md` §4; mobile-first 320 px tanpa scroll horizontal; bahasa `id`.
 
-- [ ] **M6.1** Urutan DOM = urutan visual: Header → BenchCard → ResultDock → MissionCard → Shelf → NotebookPanel → SettingsPanel → Footer. Header brand logo SVG 32 + wordmark `Synthesa` h1, aria-label `Synthesa, ke meja lab` → `#bench`, tanpa menu/CTA reset, 56 px mobile / 72 px desktop. Footer `Sandbox untuk rasa penasaran. Bukan panduan praktik di dunia nyata.`. `app-shell`.
-- [ ] **M6.2** Breakpoint 320 / 480 / 768 / 960; desktop 2 kolom + kiri `sticky top:24px`; `gutter`/`gap` token; `min-width:0`, `minmax(0,1fr)`, `overflow-wrap:anywhere`, `flex-wrap`; tidak ada elemen lebar tetap > 288 px; tidak ada `overflow-x:auto` body; `overflow-x:clip` hanya jaring pengaman.
-- [ ] **M6.3** Perilaku `docs/DESIGN.md` §4.5: saat bahan kedua, panggung ≥50% terlihat → `scrollIntoView({block:'nearest', behavior})`; `behavior='auto'` bila reduceMotion; setelah efek kartu hasil di-scroll bila di luar viewport; **tidak** memindahkan fokus keyboard; umumkan hasil via live region.
-- [ ] **M6.4** Konten diimpor statis dari `src/data/*.json`; **tidak ada `fetch`**; `pickMission` + `loadState` alur `ARCHITECT.md` §8.1; satu siklus `ARCHITECT.md` §8.2/8.3. Tidak ada `localStorage` di luar `src/storage/`.
-- [ ] **M6.5** Live region global tunggal `<div class="sr-only" role="status" aria-live="polite" aria-atomic="true">`; `a11y.reactionStarted` `Reaksi sedang berlangsung.`; halaman `<html lang="id">`, meta `docs/DESIGN.md` §4.1; **satu** `<h1>`.
-- [ ] **M6.6** `bun run check` lulus.
+- [x] **M6.1** Urutan DOM = urutan visual: Header → BenchCard → ResultDock → MissionCard → Shelf → NotebookPanel → SettingsPanel → Footer. Header brand logo SVG 32 + wordmark `Synthesa` h1, aria-label `Synthesa, ke meja lab` → `#bench`, tanpa menu/CTA reset, 56 px mobile / 72 px desktop. Footer `Sandbox untuk rasa penasaran. Bukan panduan praktik di dunia nyata.`. `app-shell`.
+- [x] **M6.2** Breakpoint 320 / 480 / 768 / 960; desktop 2 kolom + kiri `sticky top:24px`; `gutter`/`gap` token; `min-width:0`, `minmax(0,1fr)`, `overflow-wrap:anywhere`, `flex-wrap`; tidak ada elemen lebar tetap > 288 px; tidak ada `overflow-x:auto` body; `overflow-x:clip` hanya jaring pengaman.
+- [x] **M6.3** Perilaku `docs/DESIGN.md` §4.5: saat bahan kedua, panggung ≥50% terlihat → `scrollIntoView({block:'nearest', behavior})`; `behavior='auto'` bila reduceMotion; setelah efek kartu hasil di-scroll bila di luar viewport; **tidak** memindahkan fokus keyboard; umumkan hasil via live region.
+- [x] **M6.4** Konten diimpor statis dari `src/data/*.json`; **tidak ada `fetch`**; `pickMission` + `loadState` alur `ARCHITECT.md` §8.1; satu siklus `ARCHITECT.md` §8.2/8.3. Tidak ada `localStorage` di luar `src/storage/`.
+- [x] **M6.5** Live region global tunggal `<div class="sr-only" role="status" aria-live="polite" aria-atomic="true">`; `a11y.reactionStarted` `Reaksi sedang berlangsung.`; halaman `<html lang="id">`, meta `docs/DESIGN.md` §4.1; **satu** `<h1>`.
+- [x] **M6.6** `bun run check` lulus.
 
 ## Milestone 7 — Kualitas, aksesibilitas, QA
 
