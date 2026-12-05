@@ -1,6 +1,6 @@
 <p align="center">
   <img
-    src="assets/synthesa-banner.png"
+    src="assets/synthesa-banner.jpeg"
     alt="Synthesa — Offline Chemistry Sandbox"
     width="100%"
   />
