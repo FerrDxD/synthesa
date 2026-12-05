@@ -32,26 +32,26 @@ const discoveredItems = computed(() =>
 
     <div class="notebook-body">
       <p class="notebook-progress-label">
-        Ditemukan {{ discoveredCount.value }} dari {{ total.value }}
+        Ditemukan {{ discoveredCount }} dari {{ total }}
       </p>
       <div
         class="notebook-progress"
         role="progressbar"
         aria-label="Progres penemuan"
         aria-valuemin="0"
-        :aria-valuemax="total.value"
-        :aria-valuenow="discoveredCount.value"
+        :aria-valuemax="total"
+        :aria-valuenow="discoveredCount"
       >
         <div class="notebook-track">
           <div
             class="notebook-fill"
-            :style="{ width: fillWidth.value + 'px' }"
+            :style="{ width: fillWidth + 'px' }"
             aria-hidden="true"
           ></div>
         </div>
       </div>
 
-      <template v-if="discoveredCount.value === 0">
+      <template v-if="discoveredCount === 0">
         <p class="notebook-empty">Belum ada penemuan. Coba campur dua bahan!</p>
       </template>
 

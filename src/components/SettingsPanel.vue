@@ -35,11 +35,11 @@ const knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
           class="switch"
           role="switch"
           :aria-checked="props.reduceMotion ? 'true' : 'false'"
-          :aria-label="`Kurangi kilatan dan getar, ${toggleState.value}`"
+          :aria-label="`Kurangi kilatan dan getar, ${toggleState}`"
           @click="emit('toggleReduceMotion')"
         >
-          <span class="switch-knob" :style="{ left: knobLeft.value + 'px' }" aria-hidden="true"></span>
-          <span class="toggle-state">{{ toggleState.value }}</span>
+          <span class="switch-knob" :style="{ left: knobLeft + 'px' }" aria-hidden="true"></span>
+          <span class="toggle-state">{{ toggleState }}</span>
         </button>
       </div>
 
