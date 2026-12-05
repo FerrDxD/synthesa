@@ -52,7 +52,10 @@ export function loadState(storage: Store): NotebookState {
     }
     const parsed: unknown = JSON.parse(raw)
     if (isNotebookState(parsed)) {
-      return { discovered: [...parsed.discovered], completedMissions: [...parsed.completedMissions] }
+      return {
+        discovered: [...parsed.discovered],
+        completedMissions: [...parsed.completedMissions],
+      }
     }
   } catch {
     // JSON rusak / storage error → kosong

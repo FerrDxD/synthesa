@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import {
-  SETTINGS_KEY,
-  STORAGE_KEY,
-  type Store,
   loadSettings,
   loadState,
   resetState,
+  SETTINGS_KEY,
+  STORAGE_KEY,
+  type Store,
   saveSettings,
   saveState,
 } from '../src/storage/store'
 
-function memoryStorage(initial: Record<string, string> = {}): Store & { data: Map<string, string> } {
+function memoryStorage(
+  initial: Record<string, string> = {},
+): Store & { data: Map<string, string> } {
   const data = new Map<string, string>(Object.entries(initial))
   return {
     data,
@@ -47,7 +49,10 @@ describe('loadState', () => {
     const s = memoryStorage()
     saveState(s, { discovered: ['soda-kue-cuka'], completedMissions: ['misi-busa'] })
 
-    expect(loadState(s)).toEqual({ discovered: ['soda-kue-cuka'], completedMissions: ['misi-busa'] })
+    expect(loadState(s)).toEqual({
+      discovered: ['soda-kue-cuka'],
+      completedMissions: ['misi-busa'],
+    })
   })
 
   it('JSON rusak → kosong', () => {
@@ -88,7 +93,9 @@ describe('saveState', () => {
     const s = memoryStorage()
     saveState(s, { discovered: ['a'], completedMissions: ['m'] })
 
-    expect(s.data.get(STORAGE_KEY)).toBe(JSON.stringify({ discovered: ['a'], completedMissions: ['m'] }))
+    expect(s.data.get(STORAGE_KEY)).toBe(
+      JSON.stringify({ discovered: ['a'], completedMissions: ['m'] }),
+    )
   })
 
   it('error storage (kuota/mode privat) tidak melempar', () => {
@@ -98,7 +105,9 @@ describe('saveState', () => {
 
 describe('resetState', () => {
   it('hapus progres & kembalikan kosong', () => {
-    const s = memoryStorage({ [STORAGE_KEY]: JSON.stringify({ discovered: ['a'], completedMissions: [] }) })
+    const s = memoryStorage({
+      [STORAGE_KEY]: JSON.stringify({ discovered: ['a'], completedMissions: [] }),
+    })
 
     expect(resetState(s)).toEqual(EMPTY)
     expect(s.data.has(STORAGE_KEY)).toBe(false)
@@ -151,7 +160,15 @@ describe('settings', () => {
   })
 
   it('JSON rusak / bentuk tak dikenal → default', () => {
-    const bad = ['{x', 'null', '[]', '{}', JSON.stringify({ reduceMotion: 'x' }), JSON.stringify({ reduceMotion: 1 }), JSON.stringify({ reduceMotion: true, extra: 1 })]
+    const bad = [
+      '{x',
+      'null',
+      '[]',
+      '{}',
+      JSON.stringify({ reduceMotion: 'x' }),
+      JSON.stringify({ reduceMotion: 1 }),
+      JSON.stringify({ reduceMotion: true, extra: 1 }),
+    ]
     for (const raw of bad) {
       expect(loadSettings(memoryStorage({ [SETTINGS_KEY]: raw }))).toEqual({ reduceMotion: null })
     }
