@@ -14,7 +14,6 @@ const props = withDefaults(
 const _emit = defineEmits<{ toggleReduceMotion: []; reset: [] }>()
 
 const _toggleState = computed(() => (props.reduceMotion ? 'Aktif' : 'Nonaktif'))
-const _knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
 </script>
 
 <template>
@@ -32,12 +31,15 @@ const _knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
         <button
           type="button"
           class="switch"
+          :class="{ 'is-instant': reduceMotion }"
           role="switch"
-          :aria-checked="props.reduceMotion ? 'true' : 'false'"
+          :aria-checked="reduceMotion ? 'true' : 'false'"
           :aria-label="`Kurangi kilatan dan getar, ${_toggleState}`"
           @click="_emit('toggleReduceMotion')"
         >
-          <span class="switch-knob" :style="{ left: _knobLeft + 'px' }" aria-hidden="true"></span>
+          <span class="switch-track" aria-hidden="true">
+            <span class="switch-knob"></span>
+          </span>
           <span class="toggle-state">{{ _toggleState }}</span>
         </button>
       </div>
@@ -77,6 +79,7 @@ const _knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  min-height: 3.5rem;
   padding: 0;
   margin: 0 0 var(--space-3) 0;
   cursor: pointer;
@@ -131,17 +134,26 @@ const _knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
 }
 
 .switch {
-  position: relative;
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  padding: var(--space-2);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.switch-track {
+  position: relative;
   width: 48px;
   height: 28px;
   padding: 4px;
   background: var(--color-disabled-bg);
-  border: none;
   border-radius: var(--radius-pill);
-  cursor: pointer;
-  touch-action: manipulation;
+  transition: background-color var(--duration-base) var(--ease-out);
 }
 
 .switch-knob {
@@ -153,6 +165,19 @@ const _knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
   background: var(--color-surface);
   border-radius: var(--radius-pill);
   transition: left var(--duration-base) var(--ease-out);
+}
+
+.switch[aria-checked='true'] .switch-track {
+  background: var(--color-primary);
+}
+
+.switch[aria-checked='true'] .switch-knob {
+  left: 24px;
+}
+
+.switch.is-instant .switch-track,
+.switch.is-instant .switch-knob {
+  transition: none;
 }
 
 .toggle-state {

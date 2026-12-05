@@ -87,6 +87,7 @@ const _discoveredItems = computed(() =>
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  min-height: 3.5rem;
   padding: 0;
   margin: 0 0 var(--space-3) 0;
   cursor: pointer;
