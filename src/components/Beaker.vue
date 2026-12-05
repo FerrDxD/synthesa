@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { BenchPhase } from '../composables/useBench'
-import type { EffectSpec, MixOutcome } from '../domain/types'
+import type { EffectSpec, Ingredient, MixOutcome } from '../domain/types'
 import { planEffects } from '../fx/effects'
 import type { Particle } from '../fx/particles'
 import { drawParticles, MAX_PARTICLES, spawnParticles, stepParticles } from '../fx/particles'
 
 const props = defineProps<{
   slots: [string | null, string | null]
+  ingredients: Ingredient[]
   outcome: MixOutcome | null
   phase: BenchPhase
   reduceMotion: boolean
@@ -26,11 +27,23 @@ let spawned = false
 let resizeObserver: ResizeObserver | null = null
 let finishedEmitted = false
 
+// Cairan mengikuti isi gelas (DESIGN §5.3): kosong transparan, satu slot warna
+// bahan ±30%, dua slot warna hasil/campuran ±46%.
 const _liquidColor = computed<string>(() => {
   const outcome = props.outcome
-  if (!outcome) return 'var(--color-surface-soft)'
-  if (outcome.kind === 'reaction') return outcome.reaction.resultColor
-  return outcome.blendColor
+  if (outcome) {
+    return outcome.kind === 'reaction' ? outcome.reaction.resultColor : outcome.blendColor
+  }
+  const id = props.slots[0] ?? props.slots[1]
+  if (id) {
+    return props.ingredients.find((i) => i.id === id)?.color ?? 'var(--color-surface-soft)'
+  }
+  return 'transparent'
+})
+
+const _liquidHeight = computed<string>(() => {
+  if (props.outcome) return '46%'
+  return props.slots[0] !== null || props.slots[1] !== null ? '30%' : '0%'
 })
 
 function effectsFor(outcome: MixOutcome): EffectSpec[] {
@@ -210,7 +223,11 @@ onBeforeUnmount(() => {
     :aria-busy="phase === 'playing' || undefined"
   >
     <div class="beaker" aria-hidden="true">
-      <div class="beaker-liquid" :style="{ background: _liquidColor }"></div>
+      <div
+        class="beaker-liquid"
+        :class="{ 'is-instant': reduceMotion }"
+        :style="{ background: _liquidColor, height: _liquidHeight }"
+      ></div>
     </div>
     <canvas ref="canvasEl" class="beaker-fx" aria-hidden="true" focusable="false"></canvas>
     <div class="beaker-glass" aria-hidden="true"></div>
@@ -225,18 +242,18 @@ onBeforeUnmount(() => {
   position: relative;
   display: grid;
   place-items: end center;
-  min-height: max(var(--beaker-stage-min), 13rem);
+  min-height: clamp(var(--beaker-stage-min), 58vw, var(--beaker-stage-max));
   min-width: 0;
   overflow: clip;
   background: var(--gradient-stage);
   border: 1px solid var(--color-stage-1);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
 }
 
 .beaker {
   position: relative;
-  width: min(58%, 16rem);
-  height: 62%;
+  width: min(58%, 15rem);
+  height: 72%;
   min-height: 10rem;
   margin-bottom: var(--space-4);
   border: 5px solid var(--color-border-strong);
@@ -262,7 +279,12 @@ onBeforeUnmount(() => {
   inset: auto 0 0 0;
   height: 48%;
   background: var(--color-surface-soft);
+  transition: background-color var(--duration-base) var(--ease-out);
   z-index: var(--z-liquid);
+}
+
+.beaker-liquid.is-instant {
+  transition: none;
 }
 
 .beaker-fx {

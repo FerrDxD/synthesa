@@ -68,6 +68,23 @@ describe('useGameState', () => {
     expect(gs.state.value.completedMissions).toEqual(before)
   })
 
+  it('skip misi terakhir yang tersisa → pertahankan misi + noAlternative', () => {
+    window.localStorage.setItem(
+      'synthesa:v1',
+      JSON.stringify({
+        discovered: [],
+        completedMissions: ['misi-busa', 'misi-menyala', 'misi-warna', 'misi-asap'],
+      }),
+    )
+    const gs = useGameState()
+    expect(gs.currentMission.value?.id).toBe('misi-ledakan')
+
+    gs.skipMission()
+
+    expect(gs.currentMission.value?.id).toBe('misi-ledakan')
+    expect(gs.noAlternative.value).toBe(true)
+  })
+
   it('reset membersihkan progres tanpa menghapus pengaturan', () => {
     window.localStorage.setItem('synthesa:settings:v1', JSON.stringify({ reduceMotion: true }))
     const gs = useGameState()

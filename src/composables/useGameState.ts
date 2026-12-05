@@ -17,6 +17,7 @@ export interface SubmitResult {
 export interface UseGameState {
   state: Readonly<Ref<NotebookState>>
   currentMission: Readonly<Ref<Mission | undefined>>
+  noAlternative: Readonly<Ref<boolean>>
   submitOutcome: (outcome: MixOutcome) => SubmitResult
   skipMission: () => void
   reset: () => void
@@ -33,6 +34,8 @@ export function useGameState(): UseGameState {
   const initial = storage ? loadState(storage) : emptyState()
   const state = ref<NotebookState>(initial)
   const currentMission = ref<Mission | undefined>(pickMission(missions, initial, rng))
+  // true saat misi aktif tetap ada tetapi tidak ada misi lain (semua sudah selesai).
+  const noAlternative = ref(false)
 
   function persist(next: NotebookState): void {
     if (storage) {
@@ -54,6 +57,7 @@ export function useGameState(): UseGameState {
       missionCompleted = true
       next = completeMission(next, mission.id)
       currentMission.value = pickMission(missions, next, rng)
+      noAlternative.value = false
     }
 
     state.value = next
@@ -62,13 +66,21 @@ export function useGameState(): UseGameState {
   }
 
   function skipMission(): void {
-    currentMission.value = pickMission(missions, state.value, rng, currentMission.value?.id)
+    const nextMission = pickMission(missions, state.value, rng, currentMission.value?.id)
+    if (nextMission) {
+      currentMission.value = nextMission
+      noAlternative.value = false
+    } else {
+      // Pertahankan misi aktif; hanya tidak ada alternatif (DESIGN §5.6).
+      noAlternative.value = currentMission.value !== undefined
+    }
   }
 
   function reset(): void {
     const empty = emptyState()
     state.value = empty
     currentMission.value = pickMission(missions, empty, rng)
+    noAlternative.value = false
     if (storage) {
       resetState(storage)
     }
@@ -77,6 +89,7 @@ export function useGameState(): UseGameState {
   return {
     state: shallowReadonly(state),
     currentMission: shallowReadonly(currentMission),
+    noAlternative: shallowReadonly(noAlternative),
     submitOutcome,
     skipMission,
     reset,

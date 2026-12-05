@@ -46,7 +46,7 @@ const showingResult = computed(() => bench.phase.value === 'showing' && benchOut
 const isNewDiscovery = computed(() => lastResult.value?.isNewDiscovery ?? false)
 const shownMission = computed(() => completedDisplay.value?.mission ?? mission.value)
 const showMissionCompleted = computed(() => completedDisplay.value !== null)
-const noAlternative = computed(() => mission.value === undefined && completedDisplay.value === null)
+const noAlternative = computed(() => gameState.noAlternative.value)
 
 function announce(message: string): void {
   const live = document.querySelector<HTMLElement>('#reaction-live')
@@ -148,7 +148,7 @@ function onToggleReduceMotion(): void {
   <main class="app-main">
     <div class="app-shell">
       <div class="app-column app-column--left">
-        <section id="bench" ref="benchEl" class="surface bench-card" aria-labelledby="bench-title">
+        <section id="bench" ref="benchEl" class="surface bench-card" :data-phase="bench.phase.value" aria-labelledby="bench-title">
         <div class="bench-header">
           <h2 id="bench-title">Meja lab</h2>
           <button
@@ -167,6 +167,7 @@ function onToggleReduceMotion(): void {
         <div class="beaker-wrapper">
           <Beaker
             :slots="bench.slots.value"
+            :ingredients="ingredients"
             :outcome="benchOutcome"
             :phase="bench.phase.value"
             :reduce-motion="reduceMotionActive"
@@ -355,6 +356,7 @@ function onToggleReduceMotion(): void {
     position: sticky;
     top: 24px;
     align-self: start;
+    width: 100%;
   }
 
   .app-header__inner {

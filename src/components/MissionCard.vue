@@ -21,6 +21,7 @@ const _emit = defineEmits<{ skip: [] }>()
       <p class="mission-text">{{ mission.text }}</p>
       <p v-if="missionCompleted" class="mission-complete" role="status">Misi selesai!</p>
       <button
+        v-if="!noAlternative"
         type="button"
         class="mission-skip"
         aria-label="Lewati misi ini"
@@ -28,11 +29,7 @@ const _emit = defineEmits<{ skip: [] }>()
       >
         Lewati
       </button>
-    </template>
-
-    <template v-else-if="noAlternative">
-      <p class="mission-text">Semua misi selesai. Bebas bereksperimen!</p>
-      <p class="mission-note">Belum ada misi lain. Coba misi ini dulu.</p>
+      <p v-if="noAlternative" class="mission-note">Belum ada misi lain. Coba misi ini dulu.</p>
     </template>
 
     <template v-else>
