@@ -48,31 +48,46 @@ const shownMission = computed(() => completedDisplay.value?.mission ?? mission.v
 const showMissionCompleted = computed(() => completedDisplay.value !== null)
 const noAlternative = computed(() => mission.value === undefined && completedDisplay.value === null)
 
+function announce(message: string): void {
+  const live = document.querySelector<HTMLElement>('#reaction-live')
+  if (live) {
+    live.textContent = message
+  }
+}
+
+function isAtLeastHalfVisible(el: HTMLElement): boolean {
+  const rect = el.getBoundingClientRect()
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight
+  const visible = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0)
+  return visible >= rect.height / 2
+}
+
+function announceResult(): void {
+  const outcome = bench.outcome.value
+  if (!outcome) return
+  announce(outcome.kind === 'reaction' ? outcome.reaction.resultName : 'Tidak terjadi reaksi.')
+}
+
 watch(
   () => bench.phase.value,
   (phase) => {
     const behavior = reduceMotionActive.value ? 'auto' : 'smooth'
-    if (phase === 'playing' && benchEl.value) {
-      benchEl.value.scrollIntoView({ block: 'nearest', behavior })
-    }
-    if (phase === 'showing' && resultEl.value) {
-      resultEl.value.scrollIntoView({ block: 'nearest', behavior })
+    if (phase === 'playing') {
+      if (benchEl.value && !isAtLeastHalfVisible(benchEl.value)) {
+        benchEl.value.scrollIntoView({ block: 'nearest', behavior })
+      }
+      announce('Reaksi sedang berlangsung.')
+    } else if (phase === 'showing') {
+      if (resultEl.value && !isAtLeastHalfVisible(resultEl.value)) {
+        resultEl.value.scrollIntoView({ block: 'nearest', behavior })
+      }
       announceResult()
-    } else if (phase !== 'showing') {
+    } else {
       completedDisplay.value = null
       lastResult.value = null
     }
   },
 )
-
-function announceResult(): void {
-  const outcome = bench.outcome.value
-  if (!outcome) return
-  const live = document.querySelector<HTMLElement>('#reaction-live')
-  if (!live) return
-  live.textContent =
-    outcome.kind === 'reaction' ? outcome.reaction.resultName : 'Tidak terjadi reaksi.'
-}
 
 function onClear(): void {
   bench.clear()
