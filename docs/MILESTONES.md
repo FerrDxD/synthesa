@@ -41,7 +41,7 @@ TypeScript murni + Canvas 2D, tanpa `vue`. Kontrak `ARCHITECT.md` §6.4; gaya `d
   `planEffects(specs, opts)`, `totalDurationMs(specs)`. `reduceMotion: true` membuang `flash` & `shake`, membatasi `boom` intensitas ≤ 0.4, hasil tetap tampil lengkap; `totalDurationMs` = efek terpanjang, dijepit 2000..5000; pasangan tanpa reaksi memakai efek `colorShift` ringan ≥ 2000 ms.
 - [ ] **M2.2 `src/fx/particles.ts`**
   `Particle`, `FxOptions`, `spawnParticles(spec, origin, rng)`, `stepParticles(ps, dtMs)`, `drawParticles(ctx, ps)`. `spawnParticles` ≤ `MAX_PARTICLES`; `stepParticles` membuang umur habis; `drawParticles` satu gaya bulat berwarna cerah, **tidak menggambar teks**; `rng` disuntikkan.
-- [ ] **M2.3** Urutan gambar (latar panggung → cairan → partikel dalam gelas → garis/kilau → luapan → flash); clipping gelas vs panggung; efek luapan tanpa asap hitam pekat/api realistis/pecahan kaca; `docs/DESIGN.md` §6.6. `ctx` `null`/gagal → lewati gambar tanpa melempar error (hasil tetap tampil lewat timer).
+- [x] **M2.3** Keamanan visual + no-text + bulat/lembut + additive hanya `glow`/`sparks` + `ctx` `null`/gagal → lewati gambar tanpa melempar (hasil tetap tampil lewat timer); tanpa asap hitam pekat/api realistis/pecahan kaca (`docs/DESIGN.md` §6.6). `drawParticles` tidak menggambar urutan adegan; **urutan gambar** (latar panggung → cairan → partikel dalam gelas → garis/kilau → luapan → flash) & **kliping gelas vs panggung** (`DESIGN.md` §6.5) ditegakkan pemanggil **Beaker (M5.2)**; sumber `docs/DESIGN.md` tidak diubah.
 - [ ] **M2.4** Tes reduced-motion (`flash`/`shake` dibuang, `boom` ≤ 0.4), `MAX_PARTICLES`, partikel kedaluwarsa, canvas `null`; `bun run check` lulus.
 
 ## Milestone 3 — Persistensi `src/storage/store.ts`
