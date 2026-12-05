@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Reaction } from '../../src/domain/types'
 import { useGameState } from '../../src/composables/useGameState'
+import type { Reaction } from '../../src/domain/types'
 
 const reaction: Reaction = {
   id: 'soda-kue-cuka',

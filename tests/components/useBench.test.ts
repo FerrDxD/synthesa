@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Ingredient, Reaction } from '../../src/domain/types'
 import { useBench } from '../../src/composables/useBench'
+import type { Ingredient, Reaction } from '../../src/domain/types'
 
 const ingredients: Ingredient[] = [
   { id: 'soda-kue', name: 'Soda kue', color: '#f5f5f0', category: 'rumah-tangga' },

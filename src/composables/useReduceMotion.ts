@@ -1,7 +1,7 @@
-import { computed, readonly, ref, watch } from 'vue'
 import type { Ref } from 'vue'
-import { browserStorage, loadSettings, saveSettings } from '../storage/store'
+import { computed, ref, shallowReadonly, watch } from 'vue'
 import type { Store } from '../storage/store'
+import { browserStorage, loadSettings, saveSettings } from '../storage/store'
 
 const REDUCE_QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -32,7 +32,10 @@ export function useReduceMotion(): UseReduceMotion {
     if (typeof document === 'undefined') {
       return
     }
-    document.documentElement.setAttribute('data-reduce-motion', reduceMotion.value ? 'true' : 'false')
+    document.documentElement.setAttribute(
+      'data-reduce-motion',
+      reduceMotion.value ? 'true' : 'false',
+    )
   }
 
   // Ikuti perubahan preferensi sistem bila tidak ada override.
@@ -58,7 +61,7 @@ export function useReduceMotion(): UseReduceMotion {
 
   return {
     reduceMotion,
-    override: readonly(override),
+    override: shallowReadonly(override),
     setOverride,
   }
 }

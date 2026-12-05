@@ -1,9 +1,8 @@
-import { readonly, ref } from 'vue'
 import type { Ref } from 'vue'
-import type { Ingredient, MixOutcome, Reaction } from '../domain/types'
+import { ref, shallowReadonly } from 'vue'
 import { mix } from '../domain/mix'
+import type { EffectSpec, Ingredient, MixOutcome, Reaction } from '../domain/types'
 import { planEffects, totalDurationMs } from '../fx/effects'
-import type { EffectSpec } from '../domain/types'
 
 export type BenchPhase = 'idle' | 'filling' | 'playing' | 'showing'
 
@@ -93,9 +92,9 @@ export function useBench(deps: UseBenchDeps): UseBench {
   }
 
   return {
-    phase: readonly(phase),
-    slots: readonly(slots),
-    outcome: readonly(outcome),
+    phase: shallowReadonly(phase),
+    slots: shallowReadonly(slots),
+    outcome: shallowReadonly(outcome),
     pick,
     clear,
   }

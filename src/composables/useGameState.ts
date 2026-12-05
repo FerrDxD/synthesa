@@ -1,11 +1,11 @@
-import { readonly, ref } from 'vue'
 import type { Ref } from 'vue'
-import type { Mission, MixOutcome, NotebookState } from '../domain/types'
-import { completeMission, emptyState, recordMix } from '../domain/notebook'
-import { isMissionMet, pickMission } from '../domain/missions'
-import { loadState, resetState, saveState, browserStorage } from '../storage/store'
-import type { Store } from '../storage/store'
+import { ref, shallowReadonly } from 'vue'
 import missionsData from '../data/missions.json'
+import { isMissionMet, pickMission } from '../domain/missions'
+import { completeMission, emptyState, recordMix } from '../domain/notebook'
+import type { Mission, MixOutcome, NotebookState } from '../domain/types'
+import type { Store } from '../storage/store'
+import { browserStorage, loadState, resetState, saveState } from '../storage/store'
 
 const missions = missionsData as Mission[]
 
@@ -75,8 +75,8 @@ export function useGameState(): UseGameState {
   }
 
   return {
-    state: readonly(state),
-    currentMission: readonly(currentMission),
+    state: shallowReadonly(state),
+    currentMission: shallowReadonly(currentMission),
     submitOutcome,
     skipMission,
     reset,
