@@ -97,4 +97,4 @@ Bahasa Indonesia; kelas CSS & atribut state `docs/DESIGN.md` §5 kontrak (tidak 
 - [x] **M7.3 Aksesibilitas WCAG 2.2 AA** `:focus-visible` `3px solid var(--border-focus)` offset 3, `--color-focus-on-dark` di panggung, forced-colors; kontras `docs/DESIGN.md` §2.3; status tidak hanya lewat warna; keyboard penuh; `aria-*`; teks Indonesia.
 - [x] **M7.4 Reduced motion** `prefers-reduced-motion` default + `data-reduce-motion` toggle; tanpa `flash`/`shake`, `boom` ≤ 0.4; `scroll-behavior:auto`; efek tetap lengkap; aturan global `docs/DESIGN.md` §3.
 - [x] **M7.5 Kasus tepi `ARCHITECT.md` §9** bahan dengan dirinya sendiri; ketukan saat efek; `Kosongkan` tengah efek; localStorage rusak; reduced-motion; notebook kosong / semua misi selesai; 320 px; canvas `null`. `clear()`/`resetState()` idempoten.
-- [ ] **M7.6** Tidak ada `alert`/`confirm`/`prompt`/modal; konten tidak melanggar `docs/PRD.md`/`docs/DESIGN.md` keselamatan; **`bun run check` lulus**; `bun run validate:data` lulus.
+- [x] **M7.6** Tidak ada `alert`/`confirm`/`prompt`/modal; konten tidak melanggar `docs/PRD.md`/`docs/DESIGN.md` keselamatan; **`bun run check` lulus**; `bun run validate:data` lulus.
