@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import type { EffectSpec } from '../src/domain/types'
 import { planEffects, totalDurationMs } from '../src/fx/effects'
 import {
+  drawParticles,
   MAX_PARTICLES,
   type Particle,
-  drawParticles,
   spawnParticles,
   stepParticles,
 } from '../src/fx/particles'
