@@ -1,0 +1,532 @@
+[
+  {
+    "id": "soda-kue-cuka",
+    "a": "soda-kue",
+    "b": "cuka",
+    "resultName": "Busa karbon dioksida",
+    "formula": "CO₂",
+    "resultColor": "#f3f7ea",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.8, "durationMs": 3500 },
+      { "name": "foam", "intensity": 0.9, "color": "#ffffff", "durationMs": 4000 }
+    ],
+    "explanation": "Asam cuka bertemu soda kue dan melepaskan gas karbon dioksida. Gas itu mendorong cairan menjadi busa yang meluap.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "soda-kue-jeruk-nipis",
+    "a": "soda-kue",
+    "b": "jeruk-nipis",
+    "resultName": "Busa jeruk",
+    "formula": "CO₂",
+    "resultColor": "#f1f6df",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.7, "durationMs": 3200 },
+      { "name": "foam", "intensity": 0.75, "color": "#ffffff", "durationMs": 3600 }
+    ],
+    "explanation": "Asam sitrat dari jeruk nipis bereaksi dengan soda kue dan menghasilkan gas. Gelembung gas membuat campuran berbusa.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "cuka-kalsium-karbonat",
+    "a": "cuka",
+    "b": "kalsium-karbonat",
+    "resultName": "Gelembung kalsium",
+    "formula": "CO₂",
+    "resultColor": "#f0f5e8",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.6, "durationMs": 3000 },
+      { "name": "foam", "intensity": 0.5, "color": "#ffffff", "durationMs": 2800 }
+    ],
+    "explanation": "Cuka melarutkan kalsium karbonat dan melepaskan gas karbon dioksida. Gas yang naik membuat cairan bergelembung.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "minuman-soda-garam",
+    "a": "minuman-soda",
+    "b": "garam",
+    "resultName": "Letaan soda",
+    "formula": "CO₂",
+    "resultColor": "#e8d3a8",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.85, "durationMs": 3200 },
+      { "name": "foam", "intensity": 0.8, "color": "#ffffff", "durationMs": 3400 }
+    ],
+    "explanation": "Butiran garam menyediakan tempat bagi gas terlarut untuk berkumpul. Gas keluar cepat dan membentuk busa.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "minuman-soda-gula",
+    "a": "minuman-soda",
+    "b": "gula",
+    "resultName": "Soda bergas",
+    "formula": "CO₂",
+    "resultColor": "#e3c48c",
+    "effects": [{ "name": "bubbles", "intensity": 0.7, "durationMs": 2800 }],
+    "explanation": "Permukaan butiran gula memicu gelembung gas keluar dari minuman. Soda tampak mendidih tanpa dipanaskan.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "hidrogen-peroksida-kalium-permanganat",
+    "a": "hidrogen-peroksida",
+    "b": "kalium-permanganat",
+    "resultName": "Gelembung oksigen",
+    "formula": "O₂",
+    "resultColor": "#6b4a52",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.8, "durationMs": 3200 },
+      { "name": "colorShift", "intensity": 0.7, "durationMs": 3000 },
+      { "name": "sediment", "intensity": 0.5, "color": "#6b4a52", "durationMs": 2800 }
+    ],
+    "explanation": "Kalium permanganat mempercepat penguraian hidrogen peroksida menjadi oksigen. Warna ungu berubah kecokelatan saat zat itu terurai.",
+    "tags": ["busa", "berubah-warna"],
+    "hazard": "Larutan pekat dapat memanaskan cairan dan memercikkan zat pengoksidasi."
+  },
+  {
+    "id": "magnesium-asam-klorida",
+    "a": "magnesium",
+    "b": "asam-klorida",
+    "resultName": "Nyala hidrogen",
+    "formula": "H₂",
+    "resultColor": "#d9f0e4",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.8, "durationMs": 3200 },
+      { "name": "sparks", "intensity": 0.6, "color": "#ffd166", "durationMs": 3000 },
+      { "name": "glow", "intensity": 0.5, "color": "#f4b942", "durationMs": 2800 },
+      { "name": "boom", "intensity": 0.4, "color": "#f4b942", "durationMs": 2600 }
+    ],
+    "explanation": "Magnesium bereaksi dengan asam dan melepaskan gas hidrogen. Gas itu mudah terbakar dan bisa menyala bila terkena percikan.",
+    "tags": ["menyala", "ledakan", "busa"],
+    "hazard": "Gas hidrogen yang terbentuk mudah terbakar dan bisa menyala."
+  },
+  {
+    "id": "seng-asam-klorida",
+    "a": "seng",
+    "b": "asam-klorida",
+    "resultName": "Gelembung hidrogen",
+    "formula": "H₂",
+    "resultColor": "#e3f2ea",
+    "effects": [{ "name": "bubbles", "intensity": 0.75, "durationMs": 3000 }],
+    "explanation": "Seng larut dalam asam dan melepaskan gas hidrogen. Gelembung gas menempel lalu naik ke permukaan.",
+    "tags": ["busa"],
+    "hazard": "Gas hidrogen yang terkumpul mudah terbakar."
+  },
+  {
+    "id": "besi-asam-klorida",
+    "a": "besi",
+    "b": "asam-klorida",
+    "resultName": "Larutan besi hijau",
+    "formula": "FeCl₂",
+    "resultColor": "#cfe0c8",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.6, "durationMs": 3000 },
+      { "name": "colorShift", "intensity": 0.5, "durationMs": 2800 }
+    ],
+    "explanation": "Asam melarutkan besi dan membentuk larutan besi klorida. Gas hidrogen ikut terlepas sebagai gelembung.",
+    "tags": ["busa", "berubah-warna"],
+    "hazard": "Asam dan gas hidrogen dapat melukai kulit dan saluran napas."
+  },
+  {
+    "id": "tembaga-sulfat-besi",
+    "a": "tembaga-sulfat",
+    "b": "besi",
+    "resultName": "Tembaga mengendap",
+    "formula": "Cu",
+    "resultColor": "#8fb9d9",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.7, "durationMs": 4000 },
+      { "name": "sediment", "intensity": 0.6, "color": "#b87333", "durationMs": 3800 }
+    ],
+    "explanation": "Besi lebih mudah bereaksi daripada tembaga, jadi besi menggantikan tembaga dalam larutan. Tembaga logam mengendap dan warna biru memudar.",
+    "tags": ["berubah-warna"],
+    "hazard": "Larutan tembaga berbahaya bagi organisme air."
+  },
+  {
+    "id": "tembaga-sulfat-seng",
+    "a": "tembaga-sulfat",
+    "b": "seng",
+    "resultName": "Seng berlapis tembaga",
+    "formula": "Cu",
+    "resultColor": "#9ab6c9",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.6, "durationMs": 3600 },
+      { "name": "sediment", "intensity": 0.6, "color": "#b87333", "durationMs": 3400 }
+    ],
+    "explanation": "Seng mendorong tembaga keluar dari larutannya. Lapisan tembaga kemerahan muncul pada permukaan seng.",
+    "tags": ["berubah-warna"],
+    "hazard": "Larutan tembaga berbahaya bagi organisme air."
+  },
+  {
+    "id": "tembaga-sulfat-natrium-hidroksida",
+    "a": "tembaga-sulfat",
+    "b": "natrium-hidroksida",
+    "resultName": "Endapan tembaga hidroksida",
+    "formula": "Cu(OH)₂",
+    "resultColor": "#4aa3d8",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.6, "durationMs": 3000 },
+      { "name": "sediment", "intensity": 0.7, "color": "#4aa3d8", "durationMs": 3500 }
+    ],
+    "explanation": "Basa mengubah tembaga terlarut menjadi tembaga hidroksida yang tidak larut. Partikel biru muda mengendap di dasar.",
+    "tags": ["berubah-warna"],
+    "hazard": "Natrium hidroksida bersifat korosif terhadap kulit dan mata."
+  },
+  {
+    "id": "fenolftalein-natrium-hidroksida",
+    "a": "fenolftalein",
+    "b": "natrium-hidroksida",
+    "resultName": "Merah muda basa",
+    "resultColor": "#e85d9e",
+    "effects": [{ "name": "colorShift", "intensity": 0.85, "durationMs": 2600 }],
+    "explanation": "Fenolftalein berubah merah muda saat bertemu larutan basa. Perubahan warna ini menandakan suasana basa.",
+    "tags": ["berubah-warna"],
+    "hazard": "Natrium hidroksida bersifat korosif terhadap kulit dan mata."
+  },
+  {
+    "id": "metil-jingga-asam-klorida",
+    "a": "metil-jingga",
+    "b": "asam-klorida",
+    "resultName": "Merah asam",
+    "resultColor": "#d94b45",
+    "effects": [{ "name": "colorShift", "intensity": 0.7, "durationMs": 2500 }],
+    "explanation": "Metil jingga berwarna merah dalam larutan asam. Warna itu menandakan suasana asam.",
+    "tags": ["berubah-warna"],
+    "hazard": "Asam klorida bersifat korosif terhadap kulit dan mata."
+  },
+  {
+    "id": "susu-cuka",
+    "a": "susu",
+    "b": "cuka",
+    "resultName": "Dadu susu",
+    "resultColor": "#f2ead6",
+    "effects": [
+      { "name": "sediment", "intensity": 0.6, "color": "#f2ead6", "durationMs": 3000 },
+      { "name": "colorShift", "intensity": 0.5, "durationMs": 2800 }
+    ],
+    "explanation": "Asam membuat protein susu menggumpal dan terpisah dari cairan. Gumpalan itu terlihat seperti dadu kecil.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "pewarna-makanan-pemutih",
+    "a": "pewarna-makanan",
+    "b": "pemutih",
+    "resultName": "Warna memudar",
+    "resultColor": "#f7f3ea",
+    "effects": [{ "name": "colorShift", "intensity": 0.7, "durationMs": 3000 }],
+    "explanation": "Pemutih mengoksidasi zat warna makanan sampai warnanya hilang. Cairan kembali bening setelah beberapa saat.",
+    "tags": ["berubah-warna"],
+    "hazard": "Pemutih bersifat korosif dan mengiritasi kulit."
+  },
+  {
+    "id": "teh-jeruk-nipis",
+    "a": "teh",
+    "b": "jeruk-nipis",
+    "resultName": "Teh memudar",
+    "resultColor": "#c98a3c",
+    "effects": [{ "name": "colorShift", "intensity": 0.6, "durationMs": 2500 }],
+    "explanation": "Asam dari jeruk mengubah bentuk zat warna dalam teh. Warna teh jadi lebih terang dan tidak pekat.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "pemutih-amonia",
+    "a": "pemutih",
+    "b": "amonia",
+    "resultName": "Uap kloramin",
+    "resultColor": "#eef3ea",
+    "effects": [
+      { "name": "smoke", "intensity": 0.7, "color": "#e8eef0", "durationMs": 3500 },
+      { "name": "colorShift", "intensity": 0.3, "durationMs": 2500 }
+    ],
+    "explanation": "Pemutih dan amonia bereaksi membentuk gas kloramin. Gas ini mengiritasi saluran napas.",
+    "tags": ["asap"],
+    "hazard": "Gas kloramin mengiritasi saluran napas dan berbahaya bila terhirup."
+  },
+  {
+    "id": "besi-klorida-natrium-hidroksida",
+    "a": "besi-klorida",
+    "b": "natrium-hidroksida",
+    "resultName": "Endapan besi cokelat",
+    "formula": "Fe(OH)₃",
+    "resultColor": "#a5602a",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.6, "durationMs": 3000 },
+      { "name": "sediment", "intensity": 0.65, "color": "#a5602a", "durationMs": 3300 }
+    ],
+    "explanation": "Basa mengubah besi terlarut menjadi besi hidroksida yang tidak larut. Endapan cokelat kemerahan turun ke dasar.",
+    "tags": ["berubah-warna"],
+    "hazard": "Natrium hidroksida bersifat korosif terhadap kulit dan mata."
+  },
+  {
+    "id": "gula-asam-sulfat",
+    "a": "gula",
+    "b": "asam-sulfat",
+    "resultName": "Karbon menghitam",
+    "formula": "C",
+    "resultColor": "#241f1c",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.9, "durationMs": 4000 },
+      { "name": "smoke", "intensity": 0.6, "color": "#e8eef0", "durationMs": 3800 },
+      { "name": "steam", "intensity": 0.5, "color": "#ffffff", "durationMs": 3600 }
+    ],
+    "explanation": "Asam sulfat pekat menyerap air dari gula dan menyisakan karbon hitam. Uap dan asap muncul selama gula terurai.",
+    "tags": ["berubah-warna", "asap"],
+    "hazard": "Asam sulfat pekat menghanguskan bahan dan dapat memercik ke kulit."
+  },
+  {
+    "id": "natrium-karbonat-cuka",
+    "a": "natrium-karbonat",
+    "b": "cuka",
+    "resultName": "Busa natrium",
+    "formula": "CO₂",
+    "resultColor": "#f4f7ee",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.7, "durationMs": 3000 },
+      { "name": "foam", "intensity": 0.7, "color": "#ffffff", "durationMs": 3200 }
+    ],
+    "explanation": "Asam cuka bereaksi dengan natrium karbonat dan melepaskan gas karbon dioksida. Gelembung gas membuat cairan berbusa.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "natrium-karbonat-asam-klorida",
+    "a": "natrium-karbonat",
+    "b": "asam-klorida",
+    "resultName": "Busa karbonat",
+    "formula": "CO₂",
+    "resultColor": "#f2f6ea",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.8, "durationMs": 3200 },
+      { "name": "foam", "intensity": 0.8, "color": "#ffffff", "durationMs": 3400 }
+    ],
+    "explanation": "Asam klorida bereaksi cepat dengan natrium karbonat dan menghasilkan karbon dioksida. Busa gas naik ke permukaan.",
+    "tags": ["busa"],
+    "hazard": "Asam klorida bersifat korosif terhadap kulit dan mata."
+  },
+  {
+    "id": "kalium-iodida-hidrogen-peroksida",
+    "a": "kalium-iodida",
+    "b": "hidrogen-peroksida",
+    "resultName": "Iodin cokelat",
+    "formula": "I₂",
+    "resultColor": "#8a5a2b",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.8, "durationMs": 3500 },
+      { "name": "bubbles", "intensity": 0.4, "durationMs": 2800 }
+    ],
+    "explanation": "Hidrogen peroksida mengoksidasi iodida menjadi iodin. Iodin memberi warna cokelat pada larutan.",
+    "tags": ["berubah-warna", "busa"],
+    "hazard": "Iodin dan hidrogen peroksida dapat mengiritasi kulit dan mata."
+  },
+  {
+    "id": "larutan-kanji-pemutih",
+    "a": "larutan-kanji",
+    "b": "pemutih",
+    "resultName": "Kanji memudar",
+    "resultColor": "#f7f6ef",
+    "effects": [{ "name": "colorShift", "intensity": 0.5, "durationMs": 2800 }],
+    "explanation": "Hipoklorit dalam pemutih memecah rantai kanji. Larutan yang keruh berangsur menjadi lebih bening.",
+    "tags": ["berubah-warna"],
+    "hazard": "Pemutih bersifat korosif dan mengiritasi kulit."
+  },
+  {
+    "id": "etanol-kalium-permanganat",
+    "a": "etanol",
+    "b": "kalium-permanganat",
+    "resultName": "Mangan cokelat",
+    "formula": "MnO₂",
+    "resultColor": "#6b4a3a",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.8, "durationMs": 3600 },
+      { "name": "sediment", "intensity": 0.4, "color": "#6b4a3a", "durationMs": 3200 }
+    ],
+    "explanation": "Kalium permanganat mengoksidasi etanol dan berubah menjadi mangan dioksida cokelat. Warna ungu perlahan memudar.",
+    "tags": ["berubah-warna"],
+    "hazard": "Etanol mudah terbakar dan kalium permanganat bersifat pengoksidasi kuat."
+  },
+  {
+    "id": "minyak-goreng-sabun-cair",
+    "a": "minyak-goreng",
+    "b": "sabun-cair",
+    "resultName": "Emulsi minyak",
+    "resultColor": "#f2e6c8",
+    "effects": [{ "name": "colorShift", "intensity": 0.5, "durationMs": 2500 }],
+    "explanation": "Sabun membantu minyak terpecah menjadi butiran kecil yang tersebar di air. Campuran berubah keruh seperti emulsi.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "sabun-cair-air",
+    "a": "sabun-cair",
+    "b": "air",
+    "resultName": "Busa sabun",
+    "resultColor": "#e8f6ff",
+    "effects": [
+      { "name": "foam", "intensity": 0.7, "color": "#ffffff", "durationMs": 3000 },
+      { "name": "bubbles", "intensity": 0.5, "durationMs": 2800 }
+    ],
+    "explanation": "Sabun menurunkan tegangan permukaan air sehingga gelembung mudah terbentuk. Udara yang terperangkap membuat busa.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "air-tepung",
+    "a": "air",
+    "b": "tepung",
+    "resultName": "Air keruh",
+    "resultColor": "#f4efe4",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.6, "durationMs": 3000 },
+      { "name": "sediment", "intensity": 0.3, "color": "#f4efe4", "durationMs": 3000 }
+    ],
+    "explanation": "Butir tepung tidak larut tetapi tersebar di air. Campuran menjadi keruh dan perlahan mengendap.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "madu-soda-kue",
+    "a": "madu",
+    "b": "soda-kue",
+    "resultName": "Busa madu",
+    "formula": "CO₂",
+    "resultColor": "#e8b96a",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.4, "durationMs": 3200 },
+      { "name": "foam", "intensity": 0.3, "color": "#ffffff", "durationMs": 3000 }
+    ],
+    "explanation": "Asam alami madu bereaksi pelan dengan soda kue. Gelembung kecil muncul dan cairan sedikit berbusa.",
+    "tags": ["busa"]
+  },
+  {
+    "id": "kopi-susu",
+    "a": "kopi",
+    "b": "susu",
+    "resultName": "Kopi susu",
+    "resultColor": "#b98a63",
+    "effects": [{ "name": "colorShift", "intensity": 0.6, "durationMs": 2500 }],
+    "explanation": "Susu mencampur dengan kopi dan mengencerkan warna gelapnya. Campuran berubah menjadi cokelat susu.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "kapur-sirih-fenolftalein",
+    "a": "kapur-sirih",
+    "b": "fenolftalein",
+    "resultName": "Merah muda kapur",
+    "resultColor": "#e85d9e",
+    "effects": [{ "name": "colorShift", "intensity": 0.8, "durationMs": 2600 }],
+    "explanation": "Kapur sirih bersifat basa sehingga fenolftalein berubah merah muda. Warna ini menandakan larutan basa.",
+    "tags": ["berubah-warna"],
+    "hazard": "Kapur sirih dapat mengiritasi kulit dan mata."
+  },
+  {
+    "id": "garam-epsom-natrium-karbonat",
+    "a": "garam-epsom",
+    "b": "natrium-karbonat",
+    "resultName": "Endapan magnesium",
+    "formula": "MgCO₃",
+    "resultColor": "#eef0ea",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.4, "durationMs": 2800 },
+      { "name": "sediment", "intensity": 0.7, "color": "#ffffff", "durationMs": 3400 }
+    ],
+    "explanation": "Magnesium dari garam Epsom bertemu karbonat dan membentuk magnesium karbonat. Endapan putih turun ke dasar.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "kalsium-klorida-natrium-karbonat",
+    "a": "kalsium-klorida",
+    "b": "natrium-karbonat",
+    "resultName": "Endapan kalsium",
+    "formula": "CaCO₃",
+    "resultColor": "#f0f1ec",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.4, "durationMs": 2800 },
+      { "name": "sediment", "intensity": 0.7, "color": "#ffffff", "durationMs": 3400 }
+    ],
+    "explanation": "Kalsium bertemu karbonat dan membentuk kalsium karbonat. Endapan putih itu tidak larut dalam air.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "natrium-tiosulfat-asam-klorida",
+    "a": "natrium-tiosulfat",
+    "b": "asam-klorida",
+    "resultName": "Belerang mengendap",
+    "formula": "S",
+    "resultColor": "#e8e6d8",
+    "effects": [
+      { "name": "colorShift", "intensity": 0.7, "durationMs": 3200 },
+      { "name": "sediment", "intensity": 0.6, "color": "#f2e8a8", "durationMs": 3400 },
+      { "name": "smoke", "intensity": 0.4, "color": "#e8eef0", "durationMs": 3000 }
+    ],
+    "explanation": "Asam memecah natrium tiosulfat menjadi belerang dan gas sulfur dioksida. Belerang halus membuat larutan keruh.",
+    "tags": ["berubah-warna", "asap"],
+    "hazard": "Gas sulfur dioksida mengiritasi saluran napas."
+  },
+  {
+    "id": "tembaga-besi-klorida",
+    "a": "tembaga",
+    "b": "besi-klorida",
+    "resultName": "Larutan hijau kebiruan",
+    "formula": "CuCl₂",
+    "resultColor": "#2f7f6a",
+    "effects": [{ "name": "colorShift", "intensity": 0.7, "durationMs": 3500 }],
+    "explanation": "Besi(III) mengoksidasi tembaga menjadi tembaga(II) klorida. Warna larutan bergeser dari cokelat kekuningan ke hijau kebiruan.",
+    "tags": ["berubah-warna"],
+    "hazard": "Larutan besi dan tembaga dapat mengiritasi kulit serta berbahaya bagi organisme air."
+  },
+  {
+    "id": "teh-soda-kue",
+    "a": "teh",
+    "b": "soda-kue",
+    "resultName": "Teh menggelap",
+    "resultColor": "#7a4a1e",
+    "effects": [{ "name": "colorShift", "intensity": 0.6, "durationMs": 2800 }],
+    "explanation": "Soda kue menaikkan pH teh dan mengubah warna zat tanin. Teh menjadi lebih gelap.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "susu-jeruk-nipis",
+    "a": "susu",
+    "b": "jeruk-nipis",
+    "resultName": "Gumpalan susu",
+    "resultColor": "#f0e8d8",
+    "effects": [
+      { "name": "sediment", "intensity": 0.6, "color": "#f2ead6", "durationMs": 3000 },
+      { "name": "colorShift", "intensity": 0.5, "durationMs": 2800 }
+    ],
+    "explanation": "Asam jeruk membuat protein susu menggumpal. Gumpalan kecil terpisah dari cairan yang lebih bening.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "pewarna-makanan-susu",
+    "a": "pewarna-makanan",
+    "b": "susu",
+    "resultName": "Susu berwarna",
+    "resultColor": "#f0b6d0",
+    "effects": [{ "name": "colorShift", "intensity": 0.7, "durationMs": 2500 }],
+    "explanation": "Pewarna larut dan menyebar ke seluruh susu. Warna cerah bercampur menjadi satu.",
+    "tags": ["berubah-warna"]
+  },
+  {
+    "id": "besi-klorida-kalium-iodida",
+    "a": "besi-klorida",
+    "b": "kalium-iodida",
+    "resultName": "Iodin dan besi",
+    "formula": "I₂",
+    "resultColor": "#8a5a2b",
+    "effects": [{ "name": "colorShift", "intensity": 0.7, "durationMs": 3200 }],
+    "explanation": "Besi(III) mengoksidasi iodida menjadi iodin. Warna larutan berubah menjadi cokelat karena iodin terbentuk.",
+    "tags": ["berubah-warna"],
+    "hazard": "Iodin dapat mengiritasi kulit dan mata."
+  },
+  {
+    "id": "asam-sulfat-natrium-karbonat",
+    "a": "asam-sulfat",
+    "b": "natrium-karbonat",
+    "resultName": "Busa asam sulfat",
+    "formula": "CO₂",
+    "resultColor": "#f2f6ea",
+    "effects": [
+      { "name": "bubbles", "intensity": 0.8, "durationMs": 3200 },
+      { "name": "foam", "intensity": 0.7, "color": "#ffffff", "durationMs": 3200 }
+    ],
+    "explanation": "Asam sulfat bereaksi dengan natrium karbonat dan melepaskan karbon dioksida. Gelembung gas membuat campuran berbusa.",
+    "tags": ["busa"],
+    "hazard": "Asam sulfat bersifat korosif terhadap kulit dan mata."
+  }
+]

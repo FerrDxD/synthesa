@@ -1,0 +1,102 @@
+[
+  { "id": "air", "name": "Air", "color": "#cfe8ff", "category": "rumah-tangga" },
+  { "id": "cuka", "name": "Cuka", "color": "#e8f1d4", "category": "rumah-tangga" },
+  { "id": "soda-kue", "name": "Soda kue", "color": "#f5f5f0", "category": "rumah-tangga" },
+  { "id": "garam", "name": "Garam", "color": "#ffffff", "category": "rumah-tangga" },
+  { "id": "gula", "name": "Gula", "color": "#fff3d6", "category": "rumah-tangga" },
+  {
+    "id": "minyak-goreng",
+    "name": "Minyak goreng",
+    "color": "#f6e27a",
+    "category": "rumah-tangga"
+  },
+  { "id": "sabun-cair", "name": "Sabun cair", "color": "#bfe3ff", "category": "rumah-tangga" },
+  { "id": "susu", "name": "Susu", "color": "#fdfbf4", "category": "rumah-tangga" },
+  { "id": "kopi", "name": "Kopi", "color": "#5b3a29", "category": "rumah-tangga" },
+  { "id": "teh", "name": "Teh", "color": "#b5651d", "category": "rumah-tangga" },
+  { "id": "jeruk-nipis", "name": "Jeruk nipis", "color": "#c6e35a", "category": "rumah-tangga" },
+  { "id": "madu", "name": "Madu", "color": "#e8a33d", "category": "rumah-tangga" },
+  { "id": "tepung", "name": "Tepung", "color": "#f2ead8", "category": "rumah-tangga" },
+  {
+    "id": "pewarna-makanan",
+    "name": "Pewarna makanan",
+    "color": "#e0218a",
+    "category": "rumah-tangga"
+  },
+  { "id": "kapur-sirih", "name": "Kapur sirih", "color": "#f7f7ef", "category": "rumah-tangga" },
+  { "id": "pemutih", "name": "Pemutih", "color": "#f4fbe8", "category": "rumah-tangga" },
+  { "id": "amonia", "name": "Amonia", "color": "#eef7ff", "category": "rumah-tangga" },
+  {
+    "id": "hidrogen-peroksida",
+    "name": "Hidrogen peroksida",
+    "color": "#e6f7ff",
+    "category": "rumah-tangga"
+  },
+  { "id": "minuman-soda", "name": "Minuman soda", "color": "#d9b56b", "category": "rumah-tangga" },
+  { "id": "garam-epsom", "name": "Garam Epsom", "color": "#ffffff", "category": "rumah-tangga" },
+  { "id": "asam-klorida", "name": "Asam klorida", "color": "#eef7f0", "category": "lab-sekolah" },
+  {
+    "id": "natrium-hidroksida",
+    "name": "Natrium hidroksida",
+    "color": "#f0f7ff",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "tembaga-sulfat",
+    "name": "Tembaga(II) sulfat",
+    "color": "#2f7fd1",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "kalium-permanganat",
+    "name": "Kalium permanganat",
+    "color": "#6a1b9a",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "besi-klorida",
+    "name": "Besi(III) klorida",
+    "color": "#b35c00",
+    "category": "lab-sekolah"
+  },
+  { "id": "kalium-iodida", "name": "Kalium iodida", "color": "#f2f2e8", "category": "lab-sekolah" },
+  {
+    "id": "kalsium-klorida",
+    "name": "Kalsium klorida",
+    "color": "#ffffff",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "natrium-karbonat",
+    "name": "Natrium karbonat",
+    "color": "#f7f7f2",
+    "category": "lab-sekolah"
+  },
+  {
+    "id": "natrium-tiosulfat",
+    "name": "Natrium tiosulfat",
+    "color": "#f0f0f0",
+    "category": "lab-sekolah"
+  },
+  { "id": "larutan-kanji", "name": "Larutan kanji", "color": "#f2f0e6", "category": "lab-sekolah" },
+  { "id": "fenolftalein", "name": "Fenolftalein", "color": "#f7eef7", "category": "lab-sekolah" },
+  { "id": "metil-jingga", "name": "Metil jingga", "color": "#f2a13b", "category": "lab-sekolah" },
+  {
+    "id": "kalsium-karbonat",
+    "name": "Kalsium karbonat",
+    "color": "#f2f0e8",
+    "category": "lab-sekolah"
+  },
+  { "id": "magnesium", "name": "Magnesium", "color": "#c9ccd1", "category": "lab-sekolah" },
+  { "id": "seng", "name": "Seng", "color": "#b8bcc4", "category": "lab-sekolah" },
+  { "id": "besi", "name": "Besi", "color": "#8d8f94", "category": "lab-sekolah" },
+  { "id": "tembaga", "name": "Tembaga", "color": "#b87333", "category": "lab-sekolah" },
+  { "id": "asam-sulfat", "name": "Asam sulfat", "color": "#f5f7e8", "category": "lab-sekolah" },
+  {
+    "id": "kalium-klorida",
+    "name": "Kalium klorida",
+    "color": "#ffffff",
+    "category": "lab-sekolah"
+  },
+  { "id": "etanol", "name": "Etanol", "color": "#eef6ff", "category": "lab-sekolah" }
+]

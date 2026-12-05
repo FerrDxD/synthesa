@@ -1,0 +1,7 @@
+[
+  { "id": "misi-busa", "text": "Bikin reaksi yang busanya meluap", "tag": "busa" },
+  { "id": "misi-menyala", "text": "Buat campuran yang menyala", "tag": "menyala" },
+  { "id": "misi-warna", "text": "Ubah warna cairan dengan jelas", "tag": "berubah-warna" },
+  { "id": "misi-asap", "text": "Bikin asap atau uap naik dari gelas", "tag": "asap" },
+  { "id": "misi-ledakan", "text": "Picu ledakan kartun yang seru", "tag": "ledakan" }
+]
