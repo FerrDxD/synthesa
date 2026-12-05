@@ -79,6 +79,34 @@ export function resetState(storage: Store): NotebookState {
   return emptyState()
 }
 
+const DEFAULT_SETTINGS: Settings = { reduceMotion: null }
+
+/** Baca `Settings`. Bentuk tak dikenal/JSON rusak/error → `{ reduceMotion: null }`. */
+export function loadSettings(storage: Store): Settings {
+  try {
+    const raw = storage.getItem(SETTINGS_KEY)
+    if (raw === null) {
+      return { ...DEFAULT_SETTINGS }
+    }
+    const parsed: unknown = JSON.parse(raw)
+    if (isSettings(parsed)) {
+      return { reduceMotion: parsed.reduceMotion }
+    }
+  } catch {
+    // JSON rusak / storage error → default
+  }
+  return { ...DEFAULT_SETTINGS }
+}
+
+/** Tulis `Settings`. Error storage tidak melempar. */
+export function saveSettings(storage: Store, settings: Settings): void {
+  try {
+    storage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+  } catch {
+    // abaikan
+  }
+}
+
 /**
  * Satu-satunya akses `localStorage`. `try/catch`; `null` bila tak tersedia.
  * `src/storage` satu-satunya modul yang menyentuh `localStorage`.
