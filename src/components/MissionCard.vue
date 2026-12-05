@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Mission } from '../domain/types'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     mission: Mission | undefined
     noAlternative?: boolean
@@ -10,27 +10,27 @@ const props = withDefaults(
   { noAlternative: false, missionCompleted: false },
 )
 
-const emit = defineEmits<{ skip: [] }>()
+const _emit = defineEmits<{ skip: [] }>()
 </script>
 
 <template>
   <section class="mission-card" aria-labelledby="mission-label">
     <p id="mission-label" class="mission-label">Misi</p>
 
-    <template v-if="props.mission">
-      <p class="mission-text">{{ props.mission.text }}</p>
-      <p v-if="props.missionCompleted" class="mission-complete" role="status">Misi selesai!</p>
+    <template v-if="mission">
+      <p class="mission-text">{{ mission.text }}</p>
+      <p v-if="missionCompleted" class="mission-complete" role="status">Misi selesai!</p>
       <button
         type="button"
         class="mission-skip"
         aria-label="Lewati misi ini"
-        @click="emit('skip')"
+        @click="_emit('skip')"
       >
         Lewati
       </button>
     </template>
 
-    <template v-else-if="props.noAlternative">
+    <template v-else-if="noAlternative">
       <p class="mission-text">Semua misi selesai. Bebas bereksperimen!</p>
       <p class="mission-note">Belum ada misi lain. Coba misi ini dulu.</p>
     </template>

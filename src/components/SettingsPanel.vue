@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Ref } from 'vue'
 
 const props = withDefaults(
   defineProps<{
@@ -12,10 +11,10 @@ const props = withDefaults(
   { title: 'Pengaturan', confirm: false, confirmDone: false },
 )
 
-const emit = defineEmits<{ toggleReduceMotion: []; reset: [] }>()
+const _emit = defineEmits<{ toggleReduceMotion: []; reset: [] }>()
 
-const toggleState = computed(() => (props.reduceMotion ? 'Aktif' : 'Nonaktif'))
-const knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
+const _toggleState = computed(() => (props.reduceMotion ? 'Aktif' : 'Nonaktif'))
+const _knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
 </script>
 
 <template>
@@ -35,11 +34,11 @@ const knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
           class="switch"
           role="switch"
           :aria-checked="props.reduceMotion ? 'true' : 'false'"
-          :aria-label="`Kurangi kilatan dan getar, ${toggleState}`"
-          @click="emit('toggleReduceMotion')"
+          :aria-label="`Kurangi kilatan dan getar, ${_toggleState}`"
+          @click="_emit('toggleReduceMotion')"
         >
-          <span class="switch-knob" :style="{ left: knobLeft + 'px' }" aria-hidden="true"></span>
-          <span class="toggle-state">{{ toggleState }}</span>
+          <span class="switch-knob" :style="{ left: _knobLeft + 'px' }" aria-hidden="true"></span>
+          <span class="toggle-state">{{ _toggleState }}</span>
         </button>
       </div>
 
@@ -51,12 +50,12 @@ const knobLeft = computed(() => (props.reduceMotion ? 24 : 4))
 
       <template v-else-if="props.confirm">
         <p class="confirm-text">Hapus semua penemuan dan progres misi?</p>
-        <button type="button" class="button-yes" @click="emit('reset')">Ya, hapus</button>
-        <button type="button" class="button-cancel" @click="emit('reset')">Batal</button>
+        <button type="button" class="button-yes" @click="_emit('reset')">Ya, hapus</button>
+        <button type="button" class="button-cancel" @click="_emit('reset')">Batal</button>
       </template>
 
       <template v-else>
-        <button type="button" class="button-reset" @click="emit('reset')">Reset progres</button>
+        <button type="button" class="button-reset" @click="_emit('reset')">Reset progres</button>
       </template>
     </div>
   </details>

@@ -10,7 +10,7 @@ const props = withDefaults(
   { slots: () => [null, null] },
 )
 
-const emit = defineEmits<{ pick: [id: string] }>()
+const _emit = defineEmits<{ pick: [id: string] }>()
 
 function selectedSlots(id: string): string {
   const slots: string[] = []
@@ -19,7 +19,7 @@ function selectedSlots(id: string): string {
   return slots.join(' ')
 }
 
-function ariaLabel(name: string, id: string): string {
+function _ariaLabel(name: string, id: string): string {
   const sel = selectedSlots(id)
   return sel ? `Pilih ${name}, terpilih di slot ${sel}` : `Pilih ${name}`
 }
@@ -36,8 +36,8 @@ function ariaLabel(name: string, id: string): string {
           :data-selected="selectedSlots(ingredient.id) || undefined"
           :disabled="disabled"
           :aria-disabled="disabled || undefined"
-          :aria-label="ariaLabel(ingredient.name, ingredient.id)"
-          @click="emit('pick', ingredient.id)"
+          :aria-label="_ariaLabel(ingredient.name, ingredient.id)"
+          @click="_emit('pick', ingredient.id)"
         >
           <span
             class="ingredient-swatch"

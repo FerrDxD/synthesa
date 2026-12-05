@@ -7,7 +7,9 @@ const props = defineProps<{
   isNewDiscovery: boolean
 }>()
 
-const reaction = computed(() => (props.outcome.kind === 'reaction' ? props.outcome.reaction : null))
+const _reaction = computed(() =>
+  props.outcome.kind === 'reaction' ? props.outcome.reaction : null,
+)
 </script>
 
 <template>
@@ -18,14 +20,14 @@ const reaction = computed(() => (props.outcome.kind === 'reaction' ? props.outco
   >
     <span class="result-bar" aria-hidden="true"></span>
 
-    <template v-if="reaction">
+    <template v-if="_reaction">
       <span v-if="props.isNewDiscovery" class="result-new">Penemuan baru!</span>
-      <h3 class="result-name">{{ reaction.resultName }}</h3>
-      <span v-if="reaction.formula" class="result-formula">{{ reaction.formula }}</span>
-      <p class="result-explanation">{{ reaction.explanation }}</p>
-      <p v-if="reaction.hazard" class="result-hazard">
+      <h3 class="result-name">{{ _reaction.resultName }}</h3>
+      <span v-if="_reaction.formula" class="result-formula">{{ _reaction.formula }}</span>
+      <p class="result-explanation">{{ _reaction.explanation }}</p>
+      <p v-if="_reaction.hazard" class="result-hazard">
         <strong class="result-hazard__title">Jangan dicoba di rumah.</strong>
-        <span>{{ reaction.hazard }}</span>
+        <span>{{ _reaction.hazard }}</span>
       </p>
     </template>
 

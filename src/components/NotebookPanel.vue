@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Reaction } from '../domain/types'
-import type { NotebookState } from '../domain/types'
+import type { NotebookState, Reaction } from '../domain/types'
 
 const props = withDefaults(
   defineProps<{
@@ -14,11 +13,11 @@ const props = withDefaults(
 
 const total = computed(() => props.reactions.length)
 const discoveredCount = computed(() => props.state.discovered.length)
-const fillWidth = computed(
-  () => (total.value === 0 ? 0 : (discoveredCount.value / total.value) * 256),
+const _fillWidth = computed(() =>
+  total.value === 0 ? 0 : (discoveredCount.value / total.value) * 256,
 )
 
-const discoveredItems = computed(() =>
+const _discoveredItems = computed(() =>
   props.state.discovered.map((id) => props.reactions.find((r) => r.id === id)),
 )
 </script>
@@ -45,7 +44,7 @@ const discoveredItems = computed(() =>
         <div class="notebook-track">
           <div
             class="notebook-fill"
-            :style="{ width: fillWidth + 'px' }"
+            :style="{ width: _fillWidth + 'px' }"
             aria-hidden="true"
           ></div>
         </div>
@@ -58,7 +57,7 @@ const discoveredItems = computed(() =>
       <template v-else>
         <ul class="notebook-list" role="list">
           <li
-            v-for="(reaction, idx) in discoveredItems"
+            v-for="(reaction, idx) in _discoveredItems"
             :key="reaction?.id ?? idx"
             class="notebook-item"
             :data-unknown="reaction ? undefined : 'true'"

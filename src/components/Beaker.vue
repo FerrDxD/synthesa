@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import type { MixOutcome } from '../domain/types'
-import type { EffectSpec } from '../domain/types'
 import type { BenchPhase } from '../composables/useBench'
-import { planEffects, totalDurationMs } from '../fx/effects'
-import { MAX_PARTICLES, drawParticles, spawnParticles, stepParticles } from '../fx/particles'
+import type { EffectSpec, MixOutcome } from '../domain/types'
+import { planEffects } from '../fx/effects'
 import type { Particle } from '../fx/particles'
+import { drawParticles, MAX_PARTICLES, spawnParticles, stepParticles } from '../fx/particles'
 
 const props = defineProps<{
   slots: [string | null, string | null]
@@ -27,7 +26,7 @@ let spawned = false
 let resizeObserver: ResizeObserver | null = null
 let finishedEmitted = false
 
-const liquidColor = computed<string>(() => {
+const _liquidColor = computed<string>(() => {
   const outcome = props.outcome
   if (!outcome) return 'var(--color-surface-soft)'
   if (outcome.kind === 'reaction') return outcome.reaction.resultColor
@@ -196,7 +195,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   stopLoop()
-  if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility)
+  if (typeof document !== 'undefined')
+    document.removeEventListener('visibilitychange', onVisibility)
   resizeObserver?.disconnect()
   resizeObserver = null
   particles = []
@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
     :aria-busy="phase === 'playing' || undefined"
   >
     <div class="beaker" aria-hidden="true">
-      <div class="beaker-liquid" :style="{ background: liquidColor }"></div>
+      <div class="beaker-liquid" :style="{ background: _liquidColor }"></div>
     </div>
     <canvas ref="canvasEl" class="beaker-fx" aria-hidden="true" focusable="false"></canvas>
     <div class="beaker-glass" aria-hidden="true"></div>
