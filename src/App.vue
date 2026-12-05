@@ -1,4 +1,99 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import Beaker from './components/Beaker.vue'
+import MissionCard from './components/MissionCard.vue'
+import NotebookPanel from './components/NotebookPanel.vue'
+import ResultCard from './components/ResultCard.vue'
+import SettingsPanel from './components/SettingsPanel.vue'
+import Shelf from './components/Shelf.vue'
+import { useBench } from './composables/useBench'
+import type { SubmitResult } from './composables/useGameState'
+import { useGameState } from './composables/useGameState'
+import { useReduceMotion } from './composables/useReduceMotion'
+import ingredientsData from './data/ingredients.json'
+import reactionsData from './data/reactions.json'
+import type { Ingredient, Mission, MixOutcome, Reaction } from './domain/types'
+
+const ingredients: Ingredient[] = ingredientsData as Ingredient[]
+const reactions: Reaction[] = reactionsData as Reaction[]
+
+const gameState = useGameState()
+const rm = useReduceMotion()
+const lastResult = ref<SubmitResult | null>(null)
+const completedDisplay = ref<{ mission: Mission; completed: true } | null>(null)
+const bench = useBench({
+  ingredients,
+  reactions,
+  reduceMotion: () => rm.reduceMotion.value,
+  onOutcome: (outcome: MixOutcome) => {
+    const activeMission = gameState.currentMission.value
+    const result = gameState.submitOutcome(outcome)
+    lastResult.value = result
+    if (result.missionCompleted && activeMission) {
+      completedDisplay.value = { mission: activeMission, completed: true }
+    }
+  },
+})
+const reduceMotionActive = computed(() => rm.reduceMotion.value)
+
+const benchEl = ref<HTMLElement | null>(null)
+const resultEl = ref<HTMLElement | null>(null)
+
+const benchOutcome = computed(() => bench.outcome.value)
+const mission = computed(() => gameState.currentMission.value)
+
+const showingResult = computed(() => bench.phase.value === 'showing' && benchOutcome.value !== null)
+const isNewDiscovery = computed(() => lastResult.value?.isNewDiscovery ?? false)
+const shownMission = computed(() => completedDisplay.value?.mission ?? mission.value)
+const showMissionCompleted = computed(() => completedDisplay.value !== null)
+const noAlternative = computed(() => mission.value === undefined && completedDisplay.value === null)
+
+watch(
+  () => bench.phase.value,
+  (phase) => {
+    const behavior = reduceMotionActive.value ? 'auto' : 'smooth'
+    if (phase === 'playing' && benchEl.value) {
+      benchEl.value.scrollIntoView({ block: 'nearest', behavior })
+    }
+    if (phase === 'showing' && resultEl.value) {
+      resultEl.value.scrollIntoView({ block: 'nearest', behavior })
+      announceResult()
+    } else if (phase !== 'showing') {
+      completedDisplay.value = null
+      lastResult.value = null
+    }
+  },
+)
+
+function announceResult(): void {
+  const outcome = bench.outcome.value
+  if (!outcome) return
+  const live = document.querySelector<HTMLElement>('#reaction-live')
+  if (!live) return
+  live.textContent =
+    outcome.kind === 'reaction' ? outcome.reaction.resultName : 'Tidak terjadi reaksi.'
+}
+
+function onClear(): void {
+  bench.clear()
+}
+
+function onSkipMission(): void {
+  completedDisplay.value = null
+  lastResult.value = null
+  gameState.skipMission()
+}
+
+function onReset(): void {
+  completedDisplay.value = null
+  lastResult.value = null
+  gameState.reset()
+}
+
+function onToggleReduceMotion(): void {
+  rm.setOverride(reduceMotionActive.value ? null : true)
+}
+</script>
 
 <template>
   <header class="app-header">
@@ -37,10 +132,67 @@
 
   <main class="app-main">
     <div class="app-shell">
-      <section id="bench" class="surface app-placeholder" aria-labelledby="bench-title">
-        <h2 id="bench-title">Meja lab</h2>
-        <p class="text-muted">Ketuk dua bahan untuk mencampurnya.</p>
+      <div class="app-column app-column--left">
+        <section id="bench" ref="benchEl" class="surface bench-card" aria-labelledby="bench-title">
+        <div class="bench-header">
+          <h2 id="bench-title">Meja lab</h2>
+          <button
+            type="button"
+            class="bench-clear"
+            :disabled="bench.phase.value === 'playing'"
+            aria-label="Kosongkan gelas dan mulai lagi"
+            @click="onClear"
+          >
+            Kosongkan
+          </button>
+        </div>
+
+        <p class="bench-hint">{{ bench.phase.value === 'playing' ? 'Reaksi sedang berlangsung…' : 'Ketuk dua bahan untuk mencampurnya.' }}</p>
+
+        <div class="beaker-wrapper">
+          <Beaker
+            :slots="bench.slots.value"
+            :outcome="benchOutcome"
+            :phase="bench.phase.value"
+            :reduce-motion="reduceMotionActive"
+          />
+        </div>
+
+        <div class="slot-list">
+          <span class="slot-chip" :data-selected="bench.slots.value[0] || undefined">{{ bench.slots.value[0] ?? 'Bahan pertama' }}</span>
+          <span class="slot-chip" :data-selected="bench.slots.value[1] || undefined">{{ bench.slots.value[1] ?? 'Bahan kedua' }}</span>
+        </div>
       </section>
+
+      <section
+        v-if="showingResult"
+        ref="resultEl"
+        class="result-dock"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <ResultCard :outcome="bench.outcome.value as MixOutcome" :is-new-discovery="isNewDiscovery" />
+      </section>
+      </div>
+
+      <div class="app-column app-column--right">
+        <MissionCard
+        :mission="shownMission"
+        :no-alternative="noAlternative"
+        :mission-completed="showMissionCompleted"
+        @skip="onSkipMission"
+      />
+
+      <Shelf :ingredients="ingredients" :disabled="bench.phase.value === 'playing'" :slots="bench.slots.value" @pick="bench.pick" />
+
+      <NotebookPanel :reactions="reactions" :state="gameState.state.value" />
+
+      <SettingsPanel
+        :reduce-motion="reduceMotionActive"
+        @toggle-reduce-motion="onToggleReduceMotion"
+        @reset="onReset"
+      />
+      </div>
     </div>
   </main>
 
@@ -49,6 +201,8 @@
       <p>Sandbox untuk rasa penasaran. Bukan panduan praktik di dunia nyata.</p>
     </div>
   </footer>
+
+  <div id="reaction-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 </template>
 
 <style scoped>
@@ -62,45 +216,21 @@
   min-height: 56px;
 }
 
-.app-brand {
-  margin: 0;
-  font-size: var(--text-lg);
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-
-.app-brand__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap-min);
-  color: var(--color-primary-strong);
-  text-decoration: none;
-}
-
-.app-brand__link:hover {
-  color: var(--color-primary);
-}
-
-.app-brand__logo {
-  flex-shrink: 0;
-}
-
-.app-brand__word {
-  font-family: var(--font-display);
-  font-weight: var(--weight-black);
-}
-
 .app-main {
   padding-block: var(--space-4) var(--space-6);
 }
 
-.app-placeholder {
-  padding: var(--space-5);
+.app-main .app-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-.app-placeholder h2 {
-  margin-bottom: var(--space-2);
+.app-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
 }
 
 .app-footer {
@@ -109,7 +239,109 @@
   font-size: var(--text-sm);
 }
 
+.bench-card {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.bench-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bench-header h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.bench-clear {
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-strong);
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bench-clear:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bench-hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+.beaker-wrapper {
+  width: 100%;
+}
+
+.slot-list {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-min);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface);
+  border: var(--border-subtle);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.slot-chip[data-selected] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-strong);
+}
+
+.result-dock {
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 959px) {
+  .app-shell {
+    width: min(100%, 45rem);
+  }
+}
+
 @media (min-width: 960px) {
+  .app-main {
+    padding-block: var(--space-6);
+  }
+
+  .app-main .app-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: var(--space-5);
+  }
+
+  .bench-card {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+
   .app-header__inner {
     min-height: 72px;
   }
