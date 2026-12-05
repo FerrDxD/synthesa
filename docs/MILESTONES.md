@@ -48,9 +48,9 @@ TypeScript murni + Canvas 2D, tanpa `vue`. Kontrak `ARCHITECT.md` §6.4; gaya `d
 
 Satu-satunya pengakses `localStorage`; semua baca/tulis `try/catch`. Kontrak `ARCHITECT.md` §6.5, §5.4. Tes `tests/store.test.ts` dengan penyimpanan palsu.
 
-- [ ] **M3.1** `type Store = Pick<Storage,'getItem'|'setItem'|'removeItem'>`; `loadState`, `saveState`, `resetState`. Kunci **`synthesa:v1`** (`NotebookState`). `resetState` idempoten, aman di semua fase, membersihkan progres; state meja *tidak* disimpan.
-- [ ] **M3.2** `loadSettings`, `saveSettings`. Kunci **`synthesa:settings:v1`** (`{ reduceMotion: boolean|null }`, `null` = ikuti sistem); terpisah dari progres; reset progres tidak menghapus pengaturan.
-- [ ] **M3.3** Bentuk tak dikenali / JSON rusak / error storage (mode privat, kuota penuh) → state kosong tanpa error ke pemain; perubahan bentuk kelak memakai `v2`, bukan mengubah `v1`. `bun run check` lulus.
+- [x] **M3.1** `type Store = Pick<Storage,'getItem'|'setItem'|'removeItem'>`; `loadState`, `saveState`, `resetState`. Kunci **`synthesa:v1`** (`NotebookState`). `resetState` idempoten, aman di semua fase, membersihkan progres; state meja *tidak* disimpan.
+- [x] **M3.2** `loadSettings`, `saveSettings`. Kunci **`synthesa:settings:v1`** (`{ reduceMotion: boolean|null }`, `null` = ikuti sistem); terpisah dari progres; reset progres tidak menghapus pengaturan.
+- [x] **M3.3** Bentuk tak dikenali / JSON rusak / error storage (mode privat, kuota penuh) → state kosong tanpa error ke pemain; perubahan bentuk kelak memakai `v2`, bukan mengubah `v1`. `bun run check` lulus.
 
 ## Milestone 4 — Composables (`src/composables/`)
 

@@ -1,3 +1,11 @@
+<p align="center">
+  <img
+    src="assets/synthesa-banner.png"
+    alt="Synthesa — Offline Chemistry Sandbox"
+    width="100%"
+  />
+</p>
+
 # Synthesa
 
 Sandbox lab kimia 2D di browser: campur dua bahan, lihat efek reaksinya, kumpulkan penemuan, dan ambil misi acak. Satu halaman, tanpa akun, tanpa server, dan tanpa permintaan jaringan saat dijalankan.
