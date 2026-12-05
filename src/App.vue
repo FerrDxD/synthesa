@@ -106,7 +106,7 @@ function onReset(): void {
 }
 
 function onToggleReduceMotion(): void {
-  rm.setOverride(reduceMotionActive.value ? null : true)
+  rm.setOverride(reduceMotionActive.value ? false : true)
 }
 </script>
 
@@ -154,7 +154,7 @@ function onToggleReduceMotion(): void {
           <button
             type="button"
             class="bench-clear"
-            :disabled="bench.phase.value === 'playing'"
+            :disabled="bench.phase.value === 'idle'"
             aria-label="Kosongkan gelas dan mulai lagi"
             @click="onClear"
           >

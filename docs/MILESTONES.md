@@ -92,9 +92,9 @@ Bahasa Indonesia; kelas CSS & atribut state `docs/DESIGN.md` §5 kontrak (tidak 
 
 `docs/DESIGN.md` §10–11; `ARCHITECT.md` §9–10; `AGENTS.md`.
 
-- [ ] **M7.1 Lint bersih** Tambah `overrides` Biome `includes: ["src/styles/base.css"]` → `complexity.noImportantStyles: "off"` (pola `sr-only`/reduced-motion memerlukan `!important`; `[hidden]`). Tidak mematikan aturan global. `bun run lint` bersih.
-- [ ] **M7.2 320 px** Tidak ada scroll horizontal; target sentuh ≥ 44×44 px; jarak antar target ≥ 8 px; rak ≥ 3 kolom; panggung ≥ 208 px; header/Kosongkan/chip `flex-wrap`. Verifikasi manual + otomatis.
-- [ ] **M7.3 Aksesibilitas WCAG 2.2 AA** `:focus-visible` `3px solid var(--border-focus)` offset 3, `--color-focus-on-dark` di panggung, forced-colors; kontras `docs/DESIGN.md` §2.3; status tidak hanya lewat warna; keyboard penuh; `aria-*`; teks Indonesia.
-- [ ] **M7.4 Reduced motion** `prefers-reduced-motion` default + `data-reduce-motion` toggle; tanpa `flash`/`shake`, `boom` ≤ 0.4; `scroll-behavior:auto`; efek tetap lengkap; aturan global `docs/DESIGN.md` §3.
-- [ ] **M7.5 Kasus tepi `ARCHITECT.md` §9** bahan dengan dirinya sendiri; ketukan saat efek; `Kosongkan` tengah efek; localStorage rusak; reduced-motion; notebook kosong / semua misi selesai; 320 px; canvas `null`. `clear()`/`resetState()` idempoten.
+- [x] **M7.1 Lint bersih** Tambah `overrides` Biome `includes: ["src/styles/base.css"]` → `complexity.noImportantStyles: "off"` (pola `sr-only`/reduced-motion memerlukan `!important`; `[hidden]`). Tidak mematikan aturan global. `bun run lint` bersih.
+- [x] **M7.2 320 px** Tidak ada scroll horizontal; target sentuh ≥ 44×44 px; jarak antar target ≥ 8 px; rak ≥ 3 kolom; panggung ≥ 208 px; header/Kosongkan/chip `flex-wrap`. Verifikasi manual + otomatis.
+- [x] **M7.3 Aksesibilitas WCAG 2.2 AA** `:focus-visible` `3px solid var(--border-focus)` offset 3, `--color-focus-on-dark` di panggung, forced-colors; kontras `docs/DESIGN.md` §2.3; status tidak hanya lewat warna; keyboard penuh; `aria-*`; teks Indonesia.
+- [x] **M7.4 Reduced motion** `prefers-reduced-motion` default + `data-reduce-motion` toggle; tanpa `flash`/`shake`, `boom` ≤ 0.4; `scroll-behavior:auto`; efek tetap lengkap; aturan global `docs/DESIGN.md` §3.
+- [x] **M7.5 Kasus tepi `ARCHITECT.md` §9** bahan dengan dirinya sendiri; ketukan saat efek; `Kosongkan` tengah efek; localStorage rusak; reduced-motion; notebook kosong / semua misi selesai; 320 px; canvas `null`. `clear()`/`resetState()` idempoten.
 - [ ] **M7.6** Tidak ada `alert`/`confirm`/`prompt`/modal; konten tidak melanggar `docs/PRD.md`/`docs/DESIGN.md` keselamatan; **`bun run check` lulus**; `bun run validate:data` lulus.
