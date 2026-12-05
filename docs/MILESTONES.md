@@ -56,13 +56,13 @@ Satu-satunya pengakses `localStorage`; semua baca/tulis `try/catch`. Kontrak `AR
 
 Hanya `useGameState`, `useReduceMotion`, `useBench` boleh memegang state global mutable. Kontrak `ARCHITECT.md` §6.6. Komponen **tidak** menyentuh `localStorage` & tidak memuat logika pencampuran. Tes `tests/components/`.
 
-- [ ] **M4.1 `useBench.ts`** mesin `idle → filling → playing → showing`
+- [x] **M4.1 `useBench.ts`** mesin `idle → filling → playing → showing`
   `pick`, `clear`. `pick` diabaikan saat `phase === 'playing'`; dua slot `[string|null, string|null]`; `mix` menghitung `MixOutcome`; `planEffects` dengan `reduceMotion()`; durasi `totalDurationMs`; **hasil tampil setelah efek selesai** (`phase = 'showing'`, kartu hasil tidak muncul saat efek mulai); `onOutcome(outcome)` dipanggil; `clear()` membatalkan efek + membersihkan timer & partikel + mengosongkan slot + `phase='idle'`, **idempoten & aman di semua fase**; ketukan cepat tidak menghasilkan kartu basi. Efek pasangan tanpa reaksi `colorShift` ringan ≥ 2000 ms.
-- [ ] **M4.2 `useGameState.ts`**
+- [x] **M4.2 `useGameState.ts`**
   `state`, `currentMission`, `submitOutcome`, `skipMission`, `reset`. `submitOutcome` hanya memproses `kind:'reaction'`; `isNewDiscovery`; `isMissionMet` → `completeMission` → `pickMission` berikutnya; `skipMission` memilih kandidat lain tanpa penalti (`mission.noAlternative` bila tidak ada); `reset` membersihkan progres (bukan pengaturan); simpan via `storage/store`.
-- [ ] **M4.3 `useReduceMotion.ts`**
+- [x] **M4.3 `useReduceMotion.ts`**
   `reduceMotion`, `override`, `setOverride`. Efektif = `override ?? matchMedia('(prefers-reduced-motion: reduce)').matches`; `override` disimpan `synthesa:settings:v1`; `setOverride(false)` boleh menimpa sistem; tanpa override sistem menentukan; set `data-reduce-motion` `'true'|'false'` di `<html>`. `prefers-reduced-motion` = default awal.
-- [ ] **M4.4** Tes `tests/components/` untuk kasus tepi `ARCHITECT.md` §9; `bun run check` lulus.
+- [x] **M4.4** Tes `tests/components/` untuk kasus tepi `ARCHITECT.md` §9; `bun run check` lulus.
 
 ## Milestone 5 — Komponen UI (`src/components/`)
 
